@@ -1,0 +1,38 @@
+name: BrotherHood
+version: 1.0.0
+author: Custom
+description: BrotherHood Gamemode By Brajlo
+$engine: 3
+$onesync: on
+
+tasks:
+  - action: ensure_dir
+    path: ./resources/[gamemodes]
+
+  - action: download_github
+    src: pablo-1610/flashlandv8_gamemode
+    ref: production
+    dest: ./resources/[gamemodes]/flashlandv8_gamemode
+
+  - action: download_github
+    src: PABLO-1610/flashweb
+    dest: ./resources/[gamemodes]/flashlandv8_gamemode/src/web/ingame/flashweb
+
+  - action: connect_database
+
+  - action: query_database
+    file: ./resources/[gamemodes]/flashlandv8_gamemode/schema.sql
+
+  - action: write_file
+    file: ./server.cfg
+    data: |
+      endpoint_add_tcp "0.0.0.0:30120"
+      endpoint_add_udp "0.0.0.0:30120"
+      sv_maxclients {{maxClients}}
+      sv_licenseKey "{{svLicense}}"
+      sv_hostname "{{serverName}}"
+      sets sv_projectName "{{serverName}}"
+      sets sv_projectDesc "FlashLand V8"
+      set onesync on
+      set flashland_db "server={{dbHost}};database={{dbName}};userid={{dbUsername}};password={{dbPassword}}"
+      ensure flashlandv8_gamemode
