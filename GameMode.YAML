@@ -1,38 +1,67 @@
-name: BrotherHood
+name: BrotherHood RP
 version: 1.0.0
-author: Custom
-description: BrotherHood Gamemode By Brajlo
+author: Brajlo
+description: BrotherHood RP Gamemode By Brajlo
 $engine: 3
 $onesync: on
 
 tasks:
   - action: ensure_dir
-    path: ./resources/[gamemodes]
+    path: ./resources
 
   - action: download_github
-    src: pablo-1610/flashlandv8_gamemode
-    ref: production
-    dest: ./resources/[gamemodes]/flashlandv8_gamemode
+    src: bitpredator/empiretown
+    ref: main
+    dest: ./
 
   - action: download_github
-    src: PABLO-1610/flashweb
-    dest: ./resources/[gamemodes]/flashlandv8_gamemode/src/web/ingame/flashweb
-
-  - action: connect_database
-
-  - action: query_database
-    file: ./resources/[gamemodes]/flashlandv8_gamemode/schema.sql
+    src: bitpredator/cfx-server-data
+    ref: master
+    dest: ./resources/cfx-server-data
 
   - action: write_file
     file: ./server.cfg
     data: |
       endpoint_add_tcp "0.0.0.0:30120"
       endpoint_add_udp "0.0.0.0:30120"
-      sv_maxclients {{maxClients}}
-      sv_licenseKey "{{svLicense}}"
+      sv_endpointPrivacy true
       sv_hostname "{{serverName}}"
       sets sv_projectName "{{serverName}}"
-      sets sv_projectDesc "FlashLand V8"
+      sets sv_projectDesc "Empiretown"
+      sets locale "en-EN"
+      sets tags "esx,bpt,legacy,roleplay"
+      sv_maxclients {{maxClients}}
+      sv_licenseKey "{{svLicense}}"
+
       set onesync on
-      set flashland_db "server={{dbHost}};database={{dbName}};userid={{dbUsername}};password={{dbPassword}}"
-      ensure flashlandv8_gamemode
+      set mysql_connection_string "mysql://{{dbUsername}}:{{dbPassword}}@{{dbHost}}/{{dbName}}?charset=utf8mb4"
+      set mysql_ui true
+
+      ensure chat
+      ensure spawnmanager
+      ensure sessionmanager
+
+      add_ace group.admin command allow
+      add_ace group.admin command.quit deny
+      add_ace resource.es_extended command.add_ace allow
+      add_ace resource.es_extended command.add_principal allow
+      add_ace resource.es_extended command.remove_principal allow
+      add_ace resource.es_extended command.stop allow
+
+      ensure oxmysql
+      ensure es_extended
+      ensure ox_lib
+      ensure [esx]
+      ensure [esx_addons]
+      ensure [bpt_addons]
+      ensure [ox]
+      ensure [wasabi]
+      ensure [maps]
+      ensure [sqz]
+      ensure bpt_cars
+      ensure [sound_cars]
+      ensure [eup-stream]
+      ensure [phone]
+
+      exec inventory.cfg
+      set SCREENSHOT_BASIC_TOKEN ""
